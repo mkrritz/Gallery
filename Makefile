@@ -35,7 +35,7 @@ PCH          := $(INCLUDE_DIR)/pch.h
 TARGET       := $(BINARY_DIR)/$(APP_NAME).exe
 
 PKGS     := glfw3 glew
-CXXFLAGS := -O0 -Wall -pedantic-errors -std=c++17 \
+CXXFLAGS := -O0 -Wall -pedantic-errors -std=c++20 \
             $(shell pkg-config --static --cflags $(PKGS)) -I$(INCLUDE_DIR)
 LDLIBS   := -Wl,-Bstatic \
             "$(FOCUS_LIB)" $(shell pkg-config --static --libs $(PKGS)) \
