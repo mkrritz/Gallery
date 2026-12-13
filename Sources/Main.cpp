@@ -77,12 +77,11 @@ int main() {
     Heap* heaps[(uint32_t)Heaps::Count] = {nullptr};
     HeapsInit(heaps);
     
-    ShaderLog shaderLog = { FocusConsoleLog, nullptr };
     Focus* shaders = FocusOpen("Shaders/",
                                Programs,
-                               static_cast<size_t>(Shaders::Count),
-                               &shaderLog,
-                               1);
+                               (size_t)Shaders::Count,
+                               LogEnum::Console,
+                               true);
     ASSERT(shaders == nullptr, "Shader library failed to open.");
     
     CameraInit(heaps[(uint32_t)Heaps::Camera]);
